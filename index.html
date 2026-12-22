@@ -148,12 +148,95 @@ details summary{cursor:pointer}
   .rate button{font-size:1.1rem}
   section{margin:.6rem 0;break-inside:avoid-page}
 }
+
+/* ===== Buchansicht ===== */
+#bookView{position:fixed;inset:0;z-index:60;background:radial-gradient(ellipse at center,#efe6d4 0%,#d9ccb3 100%);display:none;font-family:"Nunito Sans",-apple-system,sans-serif}
+#bookView.open{display:block}
+#bkStage{position:absolute;inset:0;padding:calc(env(safe-area-inset-top) + 56px) 14px calc(env(safe-area-inset-bottom) + 84px);display:flex;align-items:center;justify-content:center}
+#bk{position:relative;width:1000px;height:1000px;transform-origin:center center;flex:0 0 auto;perspective:2600px}
+#bk .edge{position:absolute;inset:0;border-radius:4px 10px 10px 4px;background:#fbf5e8;box-shadow:6px 6px 0 -1px #efe4cc,12px 12px 0 -2px #e6d8bb,18px 18px 0 -3px #ddcfb0,0 30px 60px rgba(60,45,20,.35)}
+.bpage{position:absolute;inset:0;background:#faf2e1;border-radius:4px 10px 10px 4px;overflow:hidden;transform-origin:left center;backface-visibility:hidden;visibility:hidden;color:#3d3a30}
+.bpage.on{visibility:visible;z-index:2}
+.bpage.under{visibility:visible;z-index:1}
+.bpage:after{content:"";position:absolute;top:0;bottom:0;left:0;width:60px;background:linear-gradient(90deg,rgba(80,60,30,.22),rgba(80,60,30,0));pointer-events:none}
+.bpage.turn-out{animation:turnOut .7s ease-in forwards;z-index:3}
+.bpage.turn-in{animation:turnIn .7s ease-out forwards;z-index:3}
+@keyframes turnOut{0%{transform:rotateY(0);filter:brightness(1)}100%{transform:rotateY(-100deg);filter:brightness(.7)}}
+@keyframes turnIn{0%{transform:rotateY(-100deg);filter:brightness(.7)}100%{transform:rotateY(0);filter:brightness(1)}}
+.bpage img.deco{mix-blend-mode:multiply;display:block}
+.bk-serif{font-family:"Cormorant Garamond",Georgia,serif}
+.bk-folio{position:absolute;bottom:34px;left:0;right:0;text-align:center;font-family:"Cormorant Garamond",Georgia,serif;font-size:24px;color:#8a8270;letter-spacing:.05em}
+.bk-folio:before,.bk-folio:after{content:"";display:inline-block;width:34px;height:1px;background:#e3d5b8;vertical-align:middle;margin:0 14px}
+.bk-cover img{width:100%;height:100%;object-fit:cover}
+.bk-pad{padding:80px 150px 0}
+.bk-h1{font-family:"Cormorant Garamond",Georgia,serif;font-weight:600;color:#4f4f2c;font-size:84px;text-align:center;margin:0 0 6px}
+.bk-sub{text-align:center;color:#c46d4b;font-size:17px;letter-spacing:.28em;text-transform:uppercase;margin-bottom:30px}
+.bk-row{display:flex;align-items:baseline;gap:12px;font-family:"Cormorant Garamond",Georgia,serif;font-size:31px;color:#4f4f2c;padding:3px 0;cursor:pointer}
+.bk-row .dots{flex:1;border-bottom:2px dotted #e3d5b8;transform:translateY(-8px)}
+.bk-row .no{font-weight:600;min-width:44px;text-align:right}
+.bk-row.empty{color:#b9b09c;cursor:default}
+.bk-row.empty .no{font-size:20px;font-style:italic;font-weight:500;font-family:"Nunito Sans",sans-serif}
+.bk-row.extra{margin-top:14px;border-top:1px solid #e3d5b8;padding-top:14px}
+.bk-row .tag{font-family:"Nunito Sans",sans-serif;font-size:14px;color:#8a8270;letter-spacing:.12em;text-transform:uppercase;white-space:nowrap}
+.bk-bottomdeco{position:absolute;left:50%;bottom:70px;width:700px;transform:translateX(-50%);-webkit-mask-image:radial-gradient(ellipse 55% 75% at 50% 60%,#000 70%,transparent 100%);mask-image:radial-gradient(ellipse 55% 75% at 50% 60%,#000 70%,transparent 100%)}
+.bk-chapter{display:flex;flex-direction:column;align-items:center;padding-top:96px}
+.bk-chapter .kno{color:#c46d4b;letter-spacing:.3em;font-size:17px;text-transform:uppercase}
+.bk-chapter h1{font-family:"Cormorant Garamond",Georgia,serif;font-weight:600;color:#4f4f2c;font-size:132px;margin:10px 0 0;line-height:1}
+.bk-chapter .orn{width:120px;height:2px;background:#d4a03c;margin:26px 0 30px}
+.bk-chapter .list{width:760px}
+.bk-chapter .bk-row{font-size:30px}
+.bk-chapter img.deco{position:absolute;bottom:60px;left:50%;transform:translateX(-50%);width:820px;-webkit-mask-image:radial-gradient(ellipse 50% 50% at 50% 50%,#000 65%,transparent 100%);mask-image:radial-gradient(ellipse 50% 50% at 50% 50%,#000 65%,transparent 100%)}
+.bk-recipe{padding:64px 70px 0}
+.bk-recipe .cat{color:#c46d4b;letter-spacing:.28em;font-size:15px;text-transform:uppercase;font-weight:700}
+.bk-recipe h1{font-family:"Cormorant Garamond",Georgia,serif;font-weight:700;color:#4f4f2c;font-size:56px;line-height:1.02;margin:6px 0 20px}
+.bk-steck{display:flex;border-top:1px solid #e3d5b8;border-bottom:1px solid #e3d5b8;margin-bottom:26px}
+.bk-steck div{flex:1;padding:12px 0 12px 16px;border-left:1px solid #e3d5b8}
+.bk-steck div:first-child{border-left:0;padding-left:0}
+.bk-steck small{display:block;font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:#8a8270;margin-bottom:2px}
+.bk-steck b{font-family:"Cormorant Garamond",Georgia,serif;font-size:27px;font-weight:600;color:#4f4f2c}
+.bk-stars{color:#d4a03c;font-size:24px;letter-spacing:2px}.bk-stars .off{color:#dccfb3}
+.bk-cols{display:flex;gap:44px}.bk-colL{width:330px;flex:0 0 330px}.bk-colR{flex:1}
+.bk-photo{height:228px;border-radius:10px;background:#f3e9d2;border:2px dashed #dccaa3;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;overflow:hidden;margin-bottom:24px;position:relative}
+.bk-photo img{width:115%;opacity:.55;mix-blend-mode:multiply;margin-bottom:-6px}
+.bk-photo span{position:absolute;top:16px;left:0;right:0;text-align:center;font-family:"Cormorant Garamond",Georgia,serif;font-style:italic;font-size:22px;color:#a2916b}
+.bk-photo.has{border:0}.bk-photo.has img{width:100%;height:100%;object-fit:cover;opacity:1;mix-blend-mode:normal;margin:0}
+.bk-h2{font-family:"Cormorant Garamond",Georgia,serif;font-weight:700;color:#4f4f2c;font-size:32px;margin:0 0 10px;display:flex;align-items:center;gap:12px}
+.bk-h2:after{content:"";flex:1;height:1px;background:#e3d5b8}
+ul.bk-ing{list-style:none;margin:0;padding:0}
+ul.bk-ing li{display:flex;gap:12px;padding:7px 0;border-bottom:1px dotted #e3d5b8;font-size:19px;line-height:1.3}
+ul.bk-ing li.grp{font-family:"Cormorant Garamond",Georgia,serif;font-weight:700;font-size:21px;color:#4f4f2c;border-bottom:0;padding-top:12px}
+ul.bk-ing .q{flex:0 0 52px;font-weight:700;color:#c46d4b}
+ol.bk-steps{list-style:none;counter-reset:s;margin:0;padding:0}
+ol.bk-steps li{counter-increment:s;position:relative;padding:0 0 16px 50px;font-size:19.5px;line-height:1.5}
+ol.bk-steps li:before{content:counter(s);position:absolute;left:0;top:-1px;width:34px;height:34px;border-radius:50%;background:#8a9a6b;color:#fff;font-weight:700;font-size:17px;display:flex;align-items:center;justify-content:center}
+.bk-tip{background:#eef0e2;border-left:4px solid #8a9a6b;border-radius:0 10px 10px 0;padding:14px 18px;margin-top:8px;font-size:17.5px;line-height:1.45}
+.bk-tip b{font-family:"Cormorant Garamond",Georgia,serif;font-size:22px;color:#4f4f2c;display:block;margin-bottom:2px}
+.bk-src{position:absolute;bottom:36px;left:70px;font-size:14px;color:#8a8270}
+.bk-recipe.dense .bk-photo{height:150px;margin-bottom:16px}
+.bk-recipe.dense ul.bk-ing li{padding:4px 0;font-size:17.5px}
+.bk-recipe.dense ul.bk-ing li.grp{padding-top:8px;font-size:20px}
+.bk-recipe.dense ol.bk-steps li{font-size:17.5px;line-height:1.42;padding-bottom:10px}
+.bk-recipe.dense .bk-tip{font-size:16px;padding:10px 14px}
+.bk-letter{font-family:"Cormorant Garamond",Georgia,serif;font-size:44px;font-weight:700;color:#c46d4b;margin:18px 0 0;line-height:1}
+.bk-back{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding-bottom:300px;height:100%}
+.bk-back h1{font-family:"Cormorant Garamond",Georgia,serif;font-style:italic;font-weight:500;color:#4f4f2c;font-size:96px;margin:0}
+.bk-back p{color:#8a8270;font-size:20px;margin:10px 0 0}
+#bkTop{position:absolute;top:0;left:0;right:0;padding:calc(env(safe-area-inset-top) + 10px) 14px 0;display:flex;justify-content:space-between;align-items:center;z-index:5}
+#bkTop b{font-family:"Cormorant Garamond",Georgia,serif;font-size:22px;color:#4f4f2c}
+#bkBar{position:absolute;left:0;right:0;bottom:0;padding:10px 14px calc(env(safe-area-inset-bottom) + 14px);display:flex;align-items:center;justify-content:center;gap:12px;z-index:5}
+#bookView .round{width:52px;height:52px;border-radius:50%;border:0;background:#fff;color:#4f4f2c;font-size:26px;box-shadow:0 2px 10px rgba(70,55,30,.18);cursor:pointer}
+#bookView .round:disabled{opacity:.35}
+#bkMid{display:flex;align-items:center;gap:8px;background:#fff;border-radius:999px;padding:0 6px 0 16px;height:44px;box-shadow:0 2px 10px rgba(70,55,30,.12);font-size:15px;color:#8a8270}
+#bkMid button{height:34px;border-radius:999px;padding:0 12px;font-size:14px;border:0;background:#eef0e2;color:#4f4f2c;cursor:pointer}
+#bkClose{height:40px;border-radius:999px;border:0;background:#fff;padding:0 16px;font:inherit;font-size:15px;color:#4f4f2c;box-shadow:0 2px 10px rgba(70,55,30,.15);cursor:pointer}
+.pill{text-decoration:none;color:#fff}
 </style>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Nunito+Sans:wght@400;600;700&display=swap" rel="stylesheet">
 </head>
 <body>
 <header class="top">
   <a href="#/" class="brand">📖 Mein Kochbuch</a>
-  <span class="pill" id="bookCount" title="Rezepte im gedruckten Buch"></span>
+  <a class="pill" id="bookCount" href="#/buch" title="Buch ansehen"></a>
 </header>
 <div id="timers"></div>
 <main id="app"></main>
@@ -164,6 +247,11 @@ details summary{cursor:pointer}
 </nav>
 <div id="toast"></div>
 
+<div id="bookView">
+  <div id="bkTop"><b>Mein Kochbuch</b><button id="bkClose">✕ Schließen</button></div>
+  <div id="bkStage"><div id="bk"></div></div>
+  <div id="bkBar"><button class="round" id="bkPrev" aria-label="Zurückblättern">‹</button><div id="bkMid"><span id="bkInfo"></span><button id="bkToc">Inhalt</button></div><button class="round" id="bkNext" aria-label="Weiterblättern">›</button></div>
+</div>
 <script>
 /* =========================================================
    KONFIGURATION – Firebase-Daten hier eintragen.
@@ -328,10 +416,105 @@ function updateCount(){
 }
 function canAddToBook(r){ if(r.inBook) return true; if(bookCount() >= BOOK_MAX){ toast(`Das Buch ist voll (${BOOK_MAX} Rezepte).`); return false; } return true; }
 
+
+/* ===== Buchansicht ===== */
+const BK = {pages:[], cur:1, busy:false};
+function bookPlan(){
+  const list = Object.values(recipes).filter(r => r.inBook);
+  const byT = (a,b) => a.title.localeCompare(b.title,'de');
+  const plan = [{type:'cover'},{type:'toc'}], catStart = {}, recPage = {};
+  cats.forEach(c => {
+    const rs = list.filter(r => r.categories[0] === c).sort(byT);
+    if(!rs.length) return;
+    catStart[c] = plan.length + 1; plan.push({type:'chapter', cat:c, list:rs});
+    rs.forEach(r => { recPage[r.id] = plan.length + 1; plan.push({type:'recipe', r}); });
+  });
+  const rest = list.filter(r => !cats.includes(r.categories[0])).sort(byT);
+  if(rest.length){ catStart['Sonstiges'] = plan.length + 1; plan.push({type:'chapter', cat:'Sonstiges', list:rest}); rest.forEach(r => { recPage[r.id] = plan.length + 1; plan.push({type:'recipe', r}); }); }
+  const reg = plan.length + 1; plan.push({type:'register', list:list.slice().sort(byT)}); plan.push({type:'back'});
+  return {plan, catStart, recPage, reg};
+}
+function bkPage(p, n, P){
+  const folio = `<div class="bk-folio">${n}</div>`, go = k => `data-go="${k}"`;
+  switch(p.type){
+    case 'cover': return `<div class="bk-cover" style="height:100%"><img src="book-cover.jpg" alt="Mein Kochbuch"></div>`;
+    case 'toc': return `<div class="bk-pad"><div class="bk-h1">Inhalt</div><div class="bk-sub">Unsere Kapitel</div>
+      ${cats.map(c => P.catStart[c] ? `<div class="bk-row" ${go(P.catStart[c])}><span>${esc(c)}</span><span class="dots"></span><span class="no">${P.catStart[c]}</span></div>` : `<div class="bk-row empty"><span>${esc(c)}</span><span class="dots"></span><span class="no">folgt</span></div>`).join('')}
+      <div class="bk-row extra" ${go(P.reg)}><span>Rezepte von A–Z</span><span class="dots"></span><span class="no">${P.reg}</span></div></div>
+      <img class="deco bk-bottomdeco" src="book-deco.jpg" alt="">${folio}`;
+    case 'chapter': return `<div class="bk-chapter"><div class="kno">${cats.includes(p.cat) ? 'Kapitel ' + (cats.indexOf(p.cat) + 1) : 'Kapitel'}</div><h1>${esc(p.cat)}</h1><div class="orn"></div>
+      <div class="list">${p.list.map(r => `<div class="bk-row" ${go(P.recPage[r.id])}><span>${esc(r.title)}</span><span class="dots"></span><span class="no">${P.recPage[r.id]}</span></div>`).join('')}</div>
+      <img class="deco" src="book-pot.jpg" alt=""></div>${folio}`;
+    case 'recipe': {
+      const r = p.r, lines = r.ingredients.split('\n').map(s => s.trim()).filter(Boolean), steps = stepsOf(r);
+      const dense = lines.length + steps.length * 1.6 > 18;
+      const ing = lines.map(l => { if(/:$/.test(l)) return `<li class="grp">${esc(l.slice(0,-1))}</li>`; const m = l.match(QTY_RE); return m ? `<li><span class="q">${esc(m[1] + (m[2] ? '–' + m[2] : ''))}</span><span>${esc(m[3])}</span></li>` : `<li><span class="q"></span><span>${esc(l)}</span></li>`; }).join('');
+      const tip = (r.notes || []).map(x => esc(x.text)).join('<br>');
+      const stars = '<span class="bk-stars">' + [1,2,3,4,5].map(i => `<span class="${i<=r.rating?'':'off'}">★</span>`).join('') + '</span>';
+      const src = r.source && r.source.text ? `<div class="bk-src">Quelle: ${esc(r.source.text)}</div>` : '';
+      return `<div class="bk-recipe${dense ? ' dense' : ''}"><div class="cat">${esc(r.categories[0] || '')}</div><h1>${esc(r.title)}</h1>
+        <div class="bk-steck"><div><small>Sorte</small><b>${DIETS[r.diet].label}</b></div><div><small>Zeit</small><b>${fmtTime(r.time)}</b></div><div><small>Portionen</small><b>${r.servings}</b></div><div><small>Bewertung</small>${stars}</div></div>
+        <div class="bk-cols"><div class="bk-colL">${r.photo ? `<div class="bk-photo has"><img src="${r.photo}" alt=""></div>` : `<div class="bk-photo"><span>Platz für euer Foto</span><img src="book-pot.jpg" alt=""></div>`}
+          <div class="bk-h2">Zutaten</div><ul class="bk-ing">${ing}</ul></div>
+          <div class="bk-colR"><div class="bk-h2">Zubereitung</div><ol class="bk-steps">${steps.map(s => `<li>${esc(s)}</li>`).join('')}</ol>${tip ? `<div class="bk-tip"><b>Tipp</b>${tip}</div>` : ''}</div></div></div>${src}${folio}`;
+    }
+    case 'register': { let last = '', h = '';
+      p.list.forEach(r => { const L = r.title[0].toUpperCase(); if(L !== last){ h += `<div class="bk-letter">${esc(L)}</div>`; last = L; }
+        h += `<div class="bk-row" ${go(P.recPage[r.id])}><span>${esc(r.title)}</span><span class="tag">${esc(r.categories[0] || '')}</span><span class="dots"></span><span class="no">${P.recPage[r.id]}</span></div>`; });
+      return `<div class="bk-pad"><div class="bk-h1">Rezepte von A–Z</div><div class="bk-sub">Register</div>${h || '<p style="text-align:center;color:#8a8270">Noch keine Rezepte im Buch – Häkchen „Ins Buch“ setzen.</p>'}</div><img class="deco bk-bottomdeco" src="book-deco.jpg" alt="">${folio}`; }
+    case 'back': return `<div class="bk-back"><h1>Guten Appetit!</h1><p>Mein Kochbuch · Unsere Familienrezepte</p></div><img class="deco bk-bottomdeco" src="book-deco.jpg" alt="">`;
+  }
+}
+function openBook(){
+  const P = bookPlan(), bk = document.getElementById('bk');
+  bk.innerHTML = '<div class="edge"></div>' + P.plan.map((p,i) => `<div class="bpage">${bkPage(p, i+1, P)}</div>`).join('');
+  BK.pages = [...bk.querySelectorAll('.bpage')];
+  BK.cur = Math.min(BK.cur, BK.pages.length) || 1;
+  document.getElementById('bookView').classList.add('open');
+  document.body.style.overflow = 'hidden';
+  bkFit(); bkShow(BK.cur);
+}
+function closeBook(){ document.getElementById('bookView').classList.remove('open'); document.body.style.overflow = ''; }
+function bkFit(){
+  const st = document.getElementById('bkStage'), cs = getComputedStyle(st);
+  const w = st.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight) - 20;
+  const h = st.clientHeight - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom) - 20;
+  const s = Math.min(w, h) / 1000, bk = document.getElementById('bk');
+  bk.style.transform = `scale(${s})`; bk.style.margin = `${-(1000 - 1000*s)/2}px`;
+}
+function bkShow(n){
+  BK.pages.forEach((p,i) => { p.className = 'bpage' + (i === n-1 ? ' on' : ''); });
+  BK.cur = n;
+  document.getElementById('bkInfo').textContent = `Seite ${n} von ${BK.pages.length}`;
+  document.getElementById('bkPrev').disabled = n === 1;
+  document.getElementById('bkNext').disabled = n === BK.pages.length;
+}
+function bkGo(n){
+  n = Math.max(1, Math.min(BK.pages.length, n));
+  if(n === BK.cur || BK.busy) return;
+  BK.busy = true;
+  const from = BK.pages[BK.cur-1], to = BK.pages[n-1];
+  if(n > BK.cur){ to.className = 'bpage under'; from.className = 'bpage on turn-out'; }
+  else { from.className = 'bpage under'; to.className = 'bpage on turn-in'; }
+  setTimeout(() => { BK.busy = false; bkShow(n); }, 700);
+}
+document.getElementById('bkPrev').onclick = () => bkGo(BK.cur - 1);
+document.getElementById('bkNext').onclick = () => bkGo(BK.cur + 1);
+document.getElementById('bkToc').onclick = () => bkGo(2);
+document.getElementById('bkClose').onclick = () => { history.length > 1 ? history.back() : (location.hash = '#/'); };
+document.getElementById('bk').addEventListener('click', e => { const g = e.target.closest('[data-go]'); if(g) bkGo(+g.dataset.go); });
+document.addEventListener('keydown', e => { if(!document.getElementById('bookView').classList.contains('open')) return; if(e.key === 'ArrowRight') bkGo(BK.cur + 1); if(e.key === 'ArrowLeft') bkGo(BK.cur - 1); if(e.key === 'Escape') document.getElementById('bkClose').click(); });
+(() => { let sx = null, sy = null; const v = document.getElementById('bookView');
+  v.addEventListener('touchstart', e => { sx = e.touches[0].clientX; sy = e.touches[0].clientY; }, {passive:true});
+  v.addEventListener('touchend', e => { if(sx === null) return; const dx = e.changedTouches[0].clientX - sx, dy = e.changedTouches[0].clientY - sy; sx = null; if(Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy)) bkGo(BK.cur + (dx < 0 ? 1 : -1)); });
+})();
+window.addEventListener('resize', () => { if(document.getElementById('bookView').classList.contains('open')) bkFit(); });
+
 /* ---------- Ansichten ---------- */
 function route(){
   const p = (location.hash.slice(1) || '/').split('/').filter(Boolean);
   releaseWake();
+  if(p[0] !== 'buch') closeBook();
   document.body.classList.remove('cooking');
   let nav = 'list';
   if(!p.length) viewList();
@@ -340,6 +523,7 @@ function route(){
   else if(p[0] === 'new'){ viewEdit(null); nav = 'new'; }
   else if(p[0] === 'cook'){ viewCook(p[1]); nav = ''; }
   else if(p[0] === 'settings'){ viewSettings(); nav = 'settings'; }
+  else if(p[0] === 'buch'){ if(!document.getElementById('app').innerHTML) viewList(); openBook(); return updateCount(); }
   else viewList();
   document.querySelectorAll('[data-nav]').forEach(a => a.classList.toggle('active', a.dataset.nav === nav));
   updateCount();
@@ -584,7 +768,7 @@ function viewSettings(){
   <div class="box"><h2>📖 Gedrucktes Buch</h2>
     <p>${bc} von ${BOOK_MAX} Plätzen belegt</p>
     <div class="progress"><div style="width:${Math.min(100, bc/BOOK_MAX*100)}%"></div></div>
-    <button class="btn" id="expBook">📤 Buch-Rezepte exportieren</button>
+    <a class="btn primary" href="#/buch">📖 Buch ansehen</a> <button class="btn" id="expBook">📤 Buch-Rezepte exportieren</button>
     <p class="muted">Diese Datei an Claude schicken – daraus entsteht das quadratische Fotobuch-PDF.</p></div>
   <div class="box"><h2>Sichern & Importieren</h2>
     <button class="btn" id="expAll">💾 Alles sichern</button>
