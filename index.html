@@ -171,13 +171,13 @@ details summary{cursor:pointer}
    auf dem jeweiligen Gerät.
    ========================================================= */
 const firebaseConfig = {
-  apiKey: "",
-  authDomain: "",
-  databaseURL: "",
-  projectId: "",
-  storageBucket: "",
-  messagingSenderId: "",
-  appId: ""
+  apiKey: "AIzaSyBvbN2tnDzM3jRNRa7ude_NJuchN6aWV6A",
+  authDomain: "mein-kochbuch-970c6.firebaseapp.com",
+  databaseURL: "https://mein-kochbuch-970c6-default-rtdb.europe-west1.firebasedatabase.app",
+  projectId: "mein-kochbuch-970c6",
+  storageBucket: "mein-kochbuch-970c6.firebasestorage.app",
+  messagingSenderId: "460432258456",
+  appId: "1:460432258456:web:701d5f97978c6d898ea7ed"
 };
 const DB_PATH = 'kochbuch';
 const BOOK_MAX = 100;
@@ -658,7 +658,7 @@ document.addEventListener('click', e => {
 window.addEventListener('hashchange', () => { route(); window.scrollTo(0,0); });
 const firstStart = localStorage.getItem('kochbuch') === null;
 loadLocal();
-if(firstStart && !firebaseConfig.databaseURL) loadStart();
+if(firstStart) loadStart();
 route();
 initFirebase();
 if('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
